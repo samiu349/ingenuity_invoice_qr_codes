@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="account_invoice_report_template" inherit_id="account.report_invoice_document">
+        <!-- Add QR Code inside the main page wrapper -->
+        <xpath expr="//div[contains(@class, 'page')]" position="inside">
+            <t t-if="o.qr_in_report and o.qr_image">
+                <div style="position:absolute; top:50px; right:40px;">
+                    <img t-att-src="'data:image/png;base64,%s' % o.qr_image.decode()" width="100" height="100"/>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>

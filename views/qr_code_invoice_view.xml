@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="account_move_form_view_inh" model="ir.ui.view">
+        <field name="name">account.move.form.view.inh</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Partner field ke baad QR checkbox (or toggle field) dikhana -->
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="qr_in_report"/>
+            </xpath>
+
+            <!-- Invoice form ke title ke upar QR image dikhana (only when posted) -->
+            <xpath expr="//div[contains(@class, 'oe_title')]" position="before">
+                <div class="oe_avatar" style="margin-bottom:10px;"
+                     invisible="state == 'draft'">
+                    <field name="qr_image" widget="image"/>
+                </div>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>
