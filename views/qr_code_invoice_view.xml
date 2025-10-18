@@ -8,7 +8,7 @@
 
             <!-- Partner field ke baad QR checkbox (or toggle field) dikhana -->
             <xpath expr="//field[@name='partner_id']" position="after">
-                <field name="qr_in_report"/>
+                <field name="qr_in_report" invisible="1"/>
             </xpath>
 
             <!-- Invoice form ke title ke upar QR image dikhana (only when posted) -->
